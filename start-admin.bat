@@ -11,10 +11,10 @@ if errorlevel 1 (
   pause
   exit /b
 )
-netstat -ano | findstr /R /C:":5180 .*LISTENING" >nul
+netstat -ano | findstr /R /C:":8185 .*LISTENING" >nul
 if not errorlevel 1 (
   echo  Website is already running. Opening browser...
-  start "" http://localhost:5180/admin.html
+  start "" http://localhost:8185/drr-actionplan/admin.html
   timeout /t 2 >nul
   exit /b
 )
@@ -24,11 +24,11 @@ if not exist node_modules (
 )
 echo.
 echo  ==========================================================
-echo   Website : http://localhost:5180
-echo   Admin   : http://localhost:5180/admin.html
+echo   Website : http://localhost:8185/drr-actionplan/
+echo   Admin   : http://localhost:8185/drr-actionplan/admin.html
 echo   Keep this window open while using the website.
 echo   Close this window (or press Ctrl+C) to stop.
 echo  ==========================================================
 echo.
-call npm run dev -- --port 5180 --strictPort --open /admin.html
+call npm run dev -- --port 8185 --strictPort --open /drr-actionplan/admin.html
 pause

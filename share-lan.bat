@@ -8,7 +8,7 @@ if errorlevel 1 (
   pause
   exit /b
 )
-netstat -ano | findstr /R /C:":5180 .*LISTENING" >nul
+netstat -ano | findstr /R /C:":8185 .*LISTENING" >nul
 if not errorlevel 1 (
   echo.
   echo  [!] The website is already running in another window.
@@ -22,12 +22,12 @@ echo.
 echo  ==========================================================
 echo   Share with people on the SAME network (office Wi-Fi / LAN)
 echo   Send them the address on the "Network:" line shown below
-echo   (looks like http://192.168.x.x:5180/)
+echo   (looks like http://192.168.x.x:8185/drr-actionplan/)
 echo.
 echo   * If Windows asks about the firewall, click "Allow" (Private networks).
 echo   * Others can see the site only while this window stays open
 echo     and this computer is on.
 echo  ==========================================================
 echo.
-call npm run dev -- --host --port 5180 --strictPort --open /
+call npm run dev -- --host --port 8185 --strictPort --open /drr-actionplan/
 pause

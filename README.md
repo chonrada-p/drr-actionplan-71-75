@@ -6,7 +6,7 @@
 
 ```bash
 npm install        # ครั้งแรกครั้งเดียว
-npm run dev        # เปิดดูที่ http://localhost:5180  (หน้าเพิ่มข่าว: http://localhost:5180/admin.html)
+npm run dev        # เปิดดูที่ http://localhost:8185/drr-actionplan/  (หน้าเพิ่มข่าว: http://localhost:8185/drr-actionplan/admin.html)
 npm run build      # สร้างเว็บจริงไว้ในโฟลเดอร์ dist/  -> นำทั้งโฟลเดอร์ไปวางบน server
 npm run build:public    # เว็บสาธารณะ (dist-public/: ไม่มีหน้า admin และปุ่มแก้ไข) -> ใช้นำขึ้น Netlify / server จริง
 npm run build:artifact  # เวอร์ชันสำหรับโฮสต์บน claude.ai (dist-artifact/: ไม่มีหน้า admin, แผนที่เป็นปุ่มลิงก์)
@@ -49,7 +49,7 @@ npm run build:artifact  # เวอร์ชันสำหรับโฮสต
 เว็บโหลดไฟล์นี้ทุกครั้งที่เปิดหน้า **เพิ่มข่าวจึงไม่ต้องแก้โค้ด**
 
 1. เปิด `admin.html` ด้วย **Chrome หรือ Edge**
-   - ระหว่างพัฒนา: `npm run dev` แล้วเปิด http://localhost:5180/admin.html
+   - ระหว่างพัฒนา: `npm run dev` แล้วเปิด http://localhost:8185/drr-actionplan/admin.html
    - หลังขึ้น server: `https://<ที่อยู่เว็บ>/admin.html`
 2. กด **"เลือกโฟลเดอร์ public"** แล้วเลือก
    - `DRR27-Web\public` → ข้อมูลขึ้นหน้าเว็บ localhost ทันที (ต้อง build ก่อนนำขึ้น server)
