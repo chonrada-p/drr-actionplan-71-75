@@ -1,0 +1,147 @@
+/* =====================================================================
+   THEME : Glassmorphism / modern dashboard
+   ไฟล์นี้กำหนดหน้าตาทั้งเว็บ (สี การ์ดกระจก พื้นหลัง) — แก้สีหลักได้ที่ :root
+   ===================================================================== */
+:root {
+  --navy: #0b1f4d;
+  --navy-2: #12306e;
+  --blue: #2563eb;
+  --cyan: #22d3ee;
+  --amber: #f5b301;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --bg: #f3f6fc;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 10px 40px -12px rgba(15, 35, 95, 0.18);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--bg) !important; color: var(--ink); }
+body::before { display: none !important; }
+
+/* พื้นหลังสีนุ่ม ๆ ให้การ์ดกระจกมีอะไรให้เบลอ */
+#app { position: relative; isolation: isolate; }
+#app::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(600px 420px at 8% 30%, rgba(37, 99, 235, 0.10), transparent 70%),
+    radial-gradient(520px 420px at 92% 55%, rgba(34, 211, 238, 0.12), transparent 70%),
+    radial-gradient(520px 380px at 40% 95%, rgba(245, 179, 1, 0.08), transparent 70%);
+}
+.lines-wrap { display: none; }
+
+/* ---------- Typography ---------- */
+.heading, h1, h2, h3, h4 { color: var(--ink); letter-spacing: -0.01em; }
+.untree_co-section h3.heading, .untree_co-section .heading, .section-title, .doc-main-title {
+  font-size: clamp(28px, 3.2vw, 40px) !important; font-weight: 700 !important; line-height: 1.2 !important;
+}
+p { color: #475569; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+  background: rgba(37, 99, 235, 0.08); color: var(--blue); font-size: 13px; font-weight: 600;
+  border: 1px solid rgba(37, 99, 235, 0.15); margin-bottom: 14px;
+}
+
+/* ---------- Glass card base ---------- */
+.glass,
+.service, .step, .status-card, .doc-card, .news-card, .box, .card-box, .pillar, .level, .img-shadow,
+.overview-section, .phase-card, .img-fluid.feature-image, .doc-image-main-card, .doc-image-sub-card {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+.service, .step, .status-card, .doc-card, .news-card, .box, .card-box, .pillar, .img-shadow { border-radius: 22px !important; }
+.service, .step, .doc-card, .news-card, .pillar, .status-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+.service:hover, .step:hover, .doc-card:hover, .news-card:hover, .pillar:hover, .status-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  box-shadow: 0 18px 50px -14px rgba(37, 99, 235, 0.35) !important;
+}
+.service { padding: 28px !important; }
+.service .service-icon {
+  width: 52px !important; height: 52px !important; border-radius: 14px !important;
+  display: flex !important; align-items: center; justify-content: center; color: #fff !important; font-size: 22px;
+  box-shadow: 0 8px 20px -6px rgba(15, 35, 95, 0.35);
+}
+.service .service-contents h3 { font-size: 19px; font-weight: 700; }
+.service .service-contents p { font-size: 15px; line-height: 1.75; }
+.bg-light { background: transparent !important; }
+
+/* ---------- Navigation (glass) ---------- */
+.site-nav { padding-top: 16px !important; padding-bottom: 16px !important; }
+.site-nav .site-navigation .site-menu > li > a { color: rgba(255, 255, 255, 0.78) !important; font-weight: 500; }
+.site-nav .site-navigation .site-menu > li > a:hover,
+.site-nav .site-navigation .site-menu > li.active > a { color: #fff !important; }
+.site-nav .burger span, .site-nav .burger span:before, .site-nav .burger span:after { background: #fff !important; }
+.site-nav.scrolled {
+  background: rgba(255, 255, 255, 0.72) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(15, 35, 95, 0.08); box-shadow: 0 8px 30px -12px rgba(15, 35, 95, 0.2) !important;
+}
+.site-nav.scrolled .site-navigation .site-menu > li > a { color: #334155 !important; }
+.site-nav.scrolled .site-navigation .site-menu > li > a:hover,
+.site-nav.scrolled .site-navigation .site-menu > li > a.active { color: var(--blue) !important; }
+.site-nav.scrolled .burger span, .site-nav.scrolled .burger span:before, .site-nav.scrolled .burger span:after { background: var(--ink) !important; }
+.nav-cta {
+  margin-left: 6px; padding: 8px 16px !important; border-radius: 999px; background: var(--amber);
+  color: var(--navy) !important; font-weight: 700 !important;
+}
+.site-nav .site-navigation .site-menu > li > a.nav-cta { color: var(--navy) !important; }
+
+/* ---------- Buttons ---------- */
+.btn-glow, .btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 14px;
+  font-weight: 600; font-size: 15px; text-decoration: none !important; transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.btn-glow { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff !important; box-shadow: 0 10px 30px -8px rgba(37, 99, 235, 0.7); }
+.btn-glow:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px rgba(37, 99, 235, 0.8); }
+.btn-ghost { background: rgba(255, 255, 255, 0.08); color: #fff !important; border: 1px solid rgba(255, 255, 255, 0.25); }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* ---------- Section spacing ---------- */
+.untree_co-section { padding: 90px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Section tweaks ---------- */
+#features-section .img-fluid.feature-image { padding: 14px !important; border-radius: 26px !important; }
+.level { border-radius: 16px !important; }
+.level.l3 { background: linear-gradient(135deg, rgba(219,234,254,.85), rgba(255,255,255,.7)) !important; }
+.pno { box-shadow: 0 8px 18px -6px rgba(15, 35, 95, 0.4); }
+.card-box.drr { background: linear-gradient(160deg, rgba(219,234,254,.75), rgba(255,255,255,.6)) !important; }
+.step-no { box-shadow: 0 10px 22px -8px rgba(15, 35, 95, 0.45); }
+.overview-section { background: linear-gradient(135deg, rgba(11,31,77,.92), rgba(29,78,216,.88)) !important; border: 0 !important; }
+.overview-section .ov-title, .overview-section .overview-desc { color: #fff !important; }
+.overview-section .overview-desc { opacity: .8; }
+.overview-section .progress-bar { background: rgba(255,255,255,.15) !important; }
+.overview-section .progress-fill { background: linear-gradient(90deg, #38bdf8, #22d3ee) !important; }
+.overview-percent-wrap { background: rgba(255,255,255,.1) !important; border-color: rgba(255,255,255,.2) !important; box-shadow: none !important; }
+.overview-percent, .overview-unit { color: #fff !important; }
+.timeline-dot-outer { background: rgba(255,255,255,.8) !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.news-badge, .news-modal-badge { background: rgba(37,99,235,.1) !important; }
+.custom-prev, .custom-next { background: var(--glass) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: linear-gradient(160deg, #071636, #0b1f4d 60%, #12306e) !important; color: rgba(226,236,255,.8) !important;
+  margin-top: 60px; border-top-left-radius: 36px; border-top-right-radius: 36px;
+}
+.site-footer h3 { color: #fff !important; }
+.site-footer .footer-address, .site-footer li, .site-footer p { color: rgba(226,236,255,.78) !important; }
+.site-footer a { color: #7dd3fc !important; }
+.site-footer .footer-map-wrap { border: 1px solid rgba(255,255,255,.15); }
+.site-footer .staff a { color: rgba(207,224,255,.55) !important; }
+#status-section, #file-section, .news-section, #strategy-section, #features-section { background: transparent !important; }
+.doc-icon { background: linear-gradient(135deg, #eff6ff, #dbeafe) !important; }
+
+/* ---------- ความกว้างเนื้อหา: จอใหญ่ขยายเป็น 1320px ---------- */
+@media (min-width: 1400px) {
+  .container { max-width: 1320px !important; }
+}
